@@ -238,7 +238,7 @@ jobs:
             echo "EOF"
           } >> "$GITHUB_OUTPUT"
 
-      - name: Squash merge with audit-friendly commit message
+      - name: Merge commit with audit-friendly message
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           PR_TITLE: ${{ steps.pr_meta.outputs.title }}
@@ -246,7 +246,7 @@ jobs:
         run: |
           gh pr merge "$PR_NUMBER" \
             --repo "$REPO" \
-            --squash --delete-branch \
+            --merge --delete-branch \
             --subject "$PR_TITLE (#$PR_NUMBER)" \
             --body "Self-merged by claude-review after APPROVE verdict.
           Review run: $RUN_URL
